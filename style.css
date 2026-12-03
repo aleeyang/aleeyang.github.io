@@ -11,12 +11,14 @@
   --ink-primary: #111318;
   --ink-secondary: #4b5563;
   --ink-muted: #6b7280;
-  --border-hairline: rgba(15, 23, 42, 0.09);
-  --border-hover: rgba(15, 23, 42, 0.28);
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-hover: rgba(15, 23, 42, 0.22);
   --accent-link: #2563eb;
   --accent-highlight: #ee4c2c;
   --accent-highlight-bg: rgba(238, 76, 44, 0.09);
-  --radius-sharp: 0px;
+  --radius-card: 14px;
+  --radius-media: 10px;
+  --radius-chip: 7px;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -49,7 +51,7 @@ a {
 }
 
 /* ============================================================
-   Spacious Wide Two-Column Grid — Less Center Clustering, Sharp Geometry
+   Spacious Wide Two-Column Grid — Less Center Clustering
    ============================================================ */
 .page-shell {
   max-width: 1320px;
@@ -62,7 +64,7 @@ a {
 }
 
 /* ============================================================
-   Left Sticky Sidebar (Sharp Right Angles)
+   Left Sticky Sidebar (Sharp Right-Angle Avatar, Rounded Controls)
    ============================================================ */
 .sidebar-col {
   min-width: 0;
@@ -76,15 +78,17 @@ a {
 .profile-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-card);
   padding: 20px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
+/* Sharp right-angle portrait right above "Yang Fu" (matching pq-yang) */
 .profile-avatar {
   margin: 0;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: var(--radius-sharp);
+  border-radius: 0;
   overflow: hidden;
   border: 1px solid var(--border-hairline);
   background: var(--bg-subtle);
@@ -123,7 +127,7 @@ a {
   font-weight: 600;
 }
 
-/* All 4 social icons cleanly on ONE row (sharp squares) */
+/* All 4 social icons cleanly on ONE row */
 .social-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -136,7 +140,7 @@ a {
   align-items: center;
   justify-content: center;
   height: 38px;
-  border-radius: var(--radius-sharp);
+  border-radius: 8px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-subtle);
   color: var(--ink-primary);
@@ -150,7 +154,7 @@ a {
   transform: translateY(-1px);
 }
 
-/* Quick Links Nav with Sharp Active Bar */
+/* Quick Links Nav with Active Pill */
 .quick-nav {
   margin-top: 20px;
   padding-top: 18px;
@@ -178,7 +182,7 @@ a {
 .nav-list a {
   display: block;
   padding: 7px 11px;
-  border-radius: var(--radius-sharp);
+  border-radius: 7px;
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -262,7 +266,7 @@ a {
   align-items: center;
   gap: 7px;
   padding: 7px 14px;
-  border-radius: var(--radius-sharp);
+  border-radius: 8px;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   color: var(--ink-primary);
@@ -282,12 +286,13 @@ a {
   color: #ffffff;
 }
 
-/* Bio Card (Sharp Corners, Spacious Padding) */
+/* Bio Card */
 .bio-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-card);
   padding: 24px 28px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 .bio-card p {
@@ -319,7 +324,7 @@ a {
 }
 
 /* ============================================================
-   Publication Cards (Wide Sharp 16:9 Media + Generous Breathing Room)
+   Publication Cards (Rounded 16:9 Media + Rounded Chips & Badges)
    ============================================================ */
 .pub-list {
   display: flex;
@@ -334,8 +339,9 @@ a {
   align-items: center;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-card);
   padding: 20px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
@@ -345,12 +351,12 @@ a {
   transform: translateY(-1px);
 }
 
-/* Borderless 16:9 Media with Rounded Corners — ZERO black bars */
+/* Borderless Rounded 16:9 Media — ZERO black bars */
 .pub-media {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 10px;
+  border-radius: var(--radius-media);
   overflow: hidden;
   border: 1px solid var(--border-hairline);
   background: #eceef2;
@@ -407,7 +413,7 @@ a {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: var(--radius-sharp);
+  border-radius: 5px;
   background: var(--bg-canvas);
   border: 1px solid var(--border-hairline);
   font-family: var(--font-mono);
@@ -420,9 +426,9 @@ a {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: var(--radius-sharp);
+  border-radius: 5px;
   background: var(--accent-highlight-bg);
-  border: 1px solid rgba(238, 76, 44, 0.28);
+  border: 1px solid rgba(238, 76, 44, 0.24);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -476,7 +482,7 @@ a {
   align-items: center;
   gap: 5px;
   padding: 4.5px 11px;
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-chip);
   border: 1px solid var(--border-hairline);
   background: var(--bg-subtle);
   color: var(--ink-primary);
@@ -514,13 +520,14 @@ a {
 }
 
 /* ============================================================
-   Awards & Services Cards (Sharp Corners)
+   Awards & Services Cards
    ============================================================ */
 .info-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-card);
   padding: 20px 24px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 .clean-list {
@@ -546,7 +553,7 @@ a {
   justify-content: center;
   min-width: 50px;
   padding: 2px 8px;
-  border-radius: var(--radius-sharp);
+  border-radius: 5px;
   background: var(--bg-canvas);
   border: 1px solid var(--border-hairline);
   font-family: var(--font-mono);
@@ -578,7 +585,7 @@ a {
   display: inline-flex;
   align-items: center;
   padding: 3.5px 10px;
-  border-radius: var(--radius-sharp);
+  border-radius: 6px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
   font-family: var(--font-mono);
@@ -648,7 +655,7 @@ a {
   width: 100%;
   min-height: 1400px;
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-card);
   background: var(--bg-surface);
   display: block;
 }
@@ -662,7 +669,7 @@ code {
 pre {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 10px;
   overflow-x: auto;
   padding: 14px;
 }
