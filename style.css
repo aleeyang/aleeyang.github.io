@@ -5,22 +5,27 @@
 }
 
 :root {
-  --bg-canvas: #f4f5f7;
+  --bg-canvas: #f5f5f7;
   --bg-surface: #ffffff;
-  --bg-subtle: #f8f9fb;
-  --ink-primary: #111318;
-  --ink-secondary: #4b5563;
-  --ink-muted: #6b7280;
-  --border-hairline: rgba(15, 23, 42, 0.08);
+  --bg-subtle: #f7f8fa;
+  --bg-tag: rgba(15, 23, 42, 0.052);
+  --ink-primary: #14161a;
+  --ink-secondary: #484f5c;
+  --ink-muted: #707784;
+  --border-hairline: rgba(15, 23, 42, 0.065);
+  --border-control: rgba(15, 23, 42, 0.11);
   --border-hover: rgba(15, 23, 42, 0.22);
-  --accent-link: #2563eb;
+  --accent-link: #0066cc;
   --accent-highlight: #ee4c2c;
-  --accent-highlight-bg: rgba(238, 76, 44, 0.09);
+  --accent-highlight-bg: rgba(238, 76, 44, 0.10);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.015);
+  --shadow-card-hover: 0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 32px rgba(15, 23, 42, 0.065);
   --radius-card: 8px;
   --radius-media: 6px;
   --radius-chip: 5px;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -33,6 +38,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -47,7 +53,7 @@ body {
 a {
   color: var(--accent-link);
   text-decoration: none;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 180ms var(--ease-apple);
 }
 
 /* ============================================================
@@ -64,7 +70,7 @@ a {
 }
 
 /* ============================================================
-   Left Sticky Sidebar (Sharp Right-Angle Avatar, Rounded Controls)
+   Left Sticky Sidebar (Sharp Right-Angle Avatar, Crisp Controls)
    ============================================================ */
 .sidebar-col {
   min-width: 0;
@@ -80,7 +86,7 @@ a {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
   padding: 20px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-shadow: var(--shadow-card);
 }
 
 /* Sharp right-angle portrait right above "Yang Fu" (matching pq-yang) */
@@ -90,8 +96,8 @@ a {
   aspect-ratio: 1 / 1;
   border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--border-hairline);
   background: var(--bg-subtle);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
 }
 
 .profile-avatar img {
@@ -110,8 +116,8 @@ a {
   margin: 0;
   font-size: 1.48rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.032em;
+  line-height: 1.18;
   color: var(--ink-primary);
 }
 
@@ -141,10 +147,10 @@ a {
   justify-content: center;
   height: 38px;
   border-radius: 5px;
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-control);
   background: var(--bg-subtle);
   color: var(--ink-primary);
-  font-size: 1.04rem;
+  font-size: 1.02rem;
 }
 
 .social-btn:hover {
@@ -152,9 +158,10 @@ a {
   border-color: var(--ink-primary);
   color: #ffffff;
   transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
-/* Quick Links Nav with Active Pill */
+/* Quick Links Nav with Crisp Non-Lagging Active State */
 .quick-nav {
   margin-top: 20px;
   padding-top: 18px;
@@ -186,6 +193,7 @@ a {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink-secondary);
+  transition: color 90ms ease, background-color 90ms ease;
 }
 
 .nav-list a:hover {
@@ -213,9 +221,9 @@ a {
 
 .slogon-quote {
   margin: 10px 0 0;
-  color: #3f4654;
+  color: #374151;
   font-family: "YuWeiYingBi", "KaiTi", "STKaiti", serif;
-  font-size: 1.16rem;
+  font-size: 1.2rem;
   font-weight: 400;
   line-height: 1.68;
 }
@@ -256,7 +264,7 @@ a {
   margin: 0;
   font-size: 1.62rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.032em;
   line-height: 1.2;
   color: var(--ink-primary);
 }
@@ -268,22 +276,25 @@ a {
   padding: 7px 14px;
   border-radius: 5px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-control);
   color: var(--ink-primary);
   font-size: 0.84rem;
   font-weight: 500;
   white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
 }
 
 .scholar-pill .pill-ext {
   font-size: 0.7rem;
-  opacity: 0.6;
+  opacity: 0.58;
 }
 
 .scholar-pill:hover {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
   color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
 }
 
 /* Bio Card */
@@ -292,14 +303,14 @@ a {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
   padding: 24px 28px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-shadow: var(--shadow-card);
 }
 
 .bio-card p {
   margin: 0 0 14px;
   color: var(--ink-secondary);
   font-size: 0.96rem;
-  line-height: 1.76;
+  line-height: 1.78;
 }
 
 .bio-card p:last-child {
@@ -311,20 +322,25 @@ a {
   font-weight: 600;
 }
 
+/* Apple-grade editorial inline underline (skips descenders cleanly) */
 .inline-link {
   color: var(--ink-primary);
   font-weight: 500;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.24);
-  padding-bottom: 1px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3.5px;
+  text-decoration-color: rgba(20, 22, 26, 0.24);
+  text-decoration-skip-ink: auto;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 .inline-link:hover {
   color: var(--accent-highlight);
-  border-bottom-color: var(--accent-highlight);
+  text-decoration-color: var(--accent-highlight);
 }
 
 /* ============================================================
-   Publication Cards (Rounded 16:9 Media + Rounded Chips & Badges)
+   Publication Cards (Rounded 16:9 Media + Soft Static Tags vs Crisp Buttons)
    ============================================================ */
 .pub-list {
   display: flex;
@@ -341,26 +357,34 @@ a {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
   padding: 20px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color 220ms var(--ease-apple), box-shadow 240ms var(--ease-apple), transform 220ms var(--ease-apple);
 }
 
 .pub-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-  transform: translateY(-1px);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
 }
 
-/* Borderless Rounded 16:9 Media — ZERO black bars */
+/* Borderless Rounded 16:9 Media with Subtle Inner Hairline Ring */
 .pub-media {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-media);
   overflow: hidden;
-  border: 1px solid var(--border-hairline);
   background: #eceef2;
   position: relative;
+}
+
+.pub-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+  pointer-events: none;
 }
 
 .pub-media video,
@@ -369,27 +393,27 @@ a {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 380ms var(--ease-apple);
 }
 
 .pub-card:hover .pub-media video,
 .pub-card:hover .pub-media img {
-  transform: scale(1.02);
+  transform: scale(1.022);
 }
 
 .pub-body {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .pub-title {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.09rem;
   font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.38;
+  letter-spacing: -0.024em;
+  line-height: 1.36;
 }
 
 .pub-title a {
@@ -409,13 +433,14 @@ a {
   color: var(--ink-secondary);
 }
 
+/* Non-interactive metadata tags: borderless soft tints (separating cleanly from clickable buttons) */
 .venue-badge {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
   border-radius: 4px;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
+  background: var(--bg-tag);
+  border: none;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
@@ -428,18 +453,19 @@ a {
   padding: 2px 8px;
   border-radius: 4px;
   background: var(--accent-highlight-bg);
-  border: 1px solid rgba(238, 76, 44, 0.24);
+  border: none;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   color: var(--accent-highlight);
 }
 
+/* Uniform calm secondary ink for ALL co-authors; faint underline marks links */
 .pub-authors {
   margin: 0;
   font-size: 0.88rem;
-  line-height: 1.56;
-  color: var(--ink-muted);
+  line-height: 1.54;
+  color: var(--ink-secondary);
 }
 
 .pub-authors .self-author {
@@ -449,20 +475,24 @@ a {
 
 .pub-authors a {
   color: var(--ink-secondary);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.16);
-  padding-bottom: 0.5px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
+  text-decoration-color: rgba(20, 22, 26, 0.20);
+  text-decoration-skip-ink: auto;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 .pub-authors a:hover {
   color: var(--accent-highlight);
-  border-bottom-color: var(--accent-highlight);
+  text-decoration-color: var(--accent-highlight);
 }
 
 .pub-badges {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .github-badge {
@@ -474,16 +504,17 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
+/* Interactive action buttons: crisp borders & subtle tactile lift */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 4.5px 11px;
   border-radius: var(--radius-chip);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-control);
   background: var(--bg-subtle);
   color: var(--ink-primary);
   font-size: 0.8rem;
@@ -494,13 +525,15 @@ a {
 
 .chip i {
   font-size: 0.77rem;
-  opacity: 0.78;
+  opacity: 0.76;
 }
 
 .chip:hover {
-  background: var(--bg-canvas);
+  background: var(--bg-surface);
   border-color: var(--border-hover);
   color: var(--ink-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
 }
 
 .chip-primary {
@@ -517,17 +550,19 @@ a {
   background: var(--accent-highlight);
   border-color: var(--accent-highlight);
   color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(238, 76, 44, 0.24);
 }
 
 /* ============================================================
-   Awards & Services Cards
+   Awards & Services Cards (Soft Borderless Static Tags)
    ============================================================ */
 .info-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
   padding: 20px 24px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-shadow: var(--shadow-card);
 }
 
 .clean-list {
@@ -552,10 +587,10 @@ a {
   align-items: center;
   justify-content: center;
   min-width: 50px;
-  padding: 2px 8px;
+  padding: 2.5px 8px;
   border-radius: 4px;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
+  background: var(--bg-tag);
+  border: none;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
@@ -586,8 +621,8 @@ a {
   align-items: center;
   padding: 3.5px 10px;
   border-radius: 4px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
+  background: var(--bg-tag);
+  border: none;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
@@ -598,7 +633,7 @@ a {
    Footer
    ============================================================ */
 .site-footer {
-  margin-top: 20px;
+  margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--border-hairline);
   display: flex;
@@ -629,8 +664,16 @@ a {
   color: var(--ink-secondary);
 }
 
+.footer-right a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
+  text-decoration-color: rgba(20, 22, 26, 0.22);
+}
+
 .site-footer a:hover {
   color: var(--ink-primary);
+  text-decoration-color: var(--ink-primary);
 }
 
 /* ============================================================
@@ -669,7 +712,7 @@ code {
 pre {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   overflow-x: auto;
   padding: 14px;
 }
